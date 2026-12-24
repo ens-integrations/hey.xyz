@@ -1,6 +1,7 @@
 import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
 import { Link } from "react-router";
 import type { Address } from "viem";
+import { mainnet } from "viem/chains";
 import { useEnsName } from "wagmi";
 import Slug from "@/components/Shared/Slug";
 import { Image } from "@/components/Shared/UI";
@@ -12,7 +13,10 @@ interface WalletAccountProps {
 }
 
 const WalletAccount = ({ address }: WalletAccountProps) => {
-  const { data, isLoading } = useEnsName({ address });
+  const { data, isLoading } = useEnsName({
+    address,
+    chainId: mainnet.id
+  });
 
   const displayName = isLoading
     ? formatAddress(address)
